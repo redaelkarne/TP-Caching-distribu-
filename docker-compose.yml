@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  redis-cluster:
+    image: bitnami/redis-cluster:7
+    container_name: redis-cluster
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+      - REDIS_NODES=6
+    ports:
+      - "7000-7005:7000-7005"
+    volumes:
+      - ./data/redis-cluster:/bitnami/redis
+
+# Notes:
+# - This compose file creates a 6-node Redis Cluster (3 masters + 3 replicas) using the Bitnami image.
+# - The cluster exposes ports 7000-7005 on the host. The application can use any of these as a startup node.
+# - Example env for the API when connecting to this cluster:
+#   REDIS_CLUSTER_NODES=redis-cluster:7000,redis-cluster:7001,redis-cluster:7002,redis-cluster:7003,redis-cluster:7004,redis-cluster:7005
+#   REDIS_URL=redis://redis-cluster:7000
